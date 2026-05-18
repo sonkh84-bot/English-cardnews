@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>직장인 영어 표현 카드뉴스</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #1B2B4B;
+    --gold:   #C9963A;
+    --gold-lt:#F0D9A8;
+    --cream:  #FAF7F2;
+    --slate:  #4A5568;
+    --mist:   #EDF2F7;
+    --coral:  #E8624A;
+    --teal:   #2A7A6F;
+    --white:  #FFFFFF;
+    --card-w: 680px;
+  }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #E8E4DC;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 80px;
+    gap: 0;
+  }
+
+  /* ── 공통 카드 래퍼 ── */
+  .card {
+    width: var(--card-w);
+    max-width: 100%;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+
+  /* ══════════════════════════
+     CARD 1 — 표지
+  ══════════════════════════ */
+  .card-cover {
+    background: var(--navy);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 56px 48px;
+  }
+  .cover-series {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .cover-day {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 96px;
+    color: rgba(201,150,58,0.12);
+    line-height: 1;
+    position: absolute;
+    top: 32px;
+    right: 36px;
+    letter-spacing: 0.02em;
+    user-select: none;
+  }
+  .cover-headline {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.06em;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .cover-main {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--white);
+    text-align: center;
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+  .cover-main span { color: var(--gold); }
+  .cover-sub {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 40px;
+  }
+  .cover-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: 100px;
+    letter-spacing: 0.02em;
+  }
+  .cover-line {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin: 24px auto;
+  }
+
+  /* ══════════════════════════
+     CARD 2 — 흔한 오해
+  ══════════════════════════ */
+  .card-myth {
+    background: var(--cream);
+    padding: 56px 52px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .myth-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--coral);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .myth-label::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--coral);
+    display: block;
+  }
+  .myth-title {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 32px;
+  }
+  .myth-title em {
+    font-style: normal;
+    color: var(--coral);
+    background: linear-gradient(180deg, transparent 60%, rgba(232,98,74,0.18) 60%);
+  }
+  .myth-box {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+  .myth-en {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .myth-arrow {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 4px;
+  }
+  .myth-wrong {
+    font-size: 18px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    text-decoration: line-through;
+    text-decoration-color: var(--coral);
+  }
+  .myth-right {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-top: 4px;
+  }
+  .myth-note {
+    font-size: 14px;
+    color: var(--slate);
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  /* ══════════════════════════
+     CARD 3 — 네이티브 표현
+  ══════════════════════════ */
+  .card-native {
+    background: var(--navy);
+    padding: 56px 52px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .native-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .native-label::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--gold);
+    display: block;
+  }
+  .native-title {
+    font-size: 22px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.5;
+    margin-bottom: 32px;
+  }
+  .native-title strong {
+    font-weight: 700;
+    color: var(--white);
+    font-size: 26px;
+  }
+  .native-hero {
+    background: var(--gold);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .native-hero-icon {
+    font-size: 36px;
+    flex-shrink: 0;
+  }
+  .native-hero-en {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .native-hero-kr {
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(27,43,75,0.7);
+  }
+  .native-variants {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .native-variant {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .native-variant-en {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold-lt);
+    margin-bottom: 4px;
+  }
+  .native-variant-kr {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+
+  /* ══════════════════════════
+     CARD 4 — 대화 예시 A
+  ══════════════════════════ */
+  .card-dialog {
+    background: var(--white);
+    padding: 52px 48px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .dialog-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dialog-label::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--teal);
+    display: block;
+  }
+  .dialog-situation {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--teal);
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+  }
+  .dialog-title {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 28px;
+    line-height: 1.3;
+  }
+  .dialog-bubble-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .bubble-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .bubble-row.right {
+    flex-direction: row-reverse;
+  }
+  .bubble-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--slate);
+    min-width: 64px;
+    text-align: right;
+    padding-top: 10px;
+    letter-spacing: 0.04em;
+  }
+  .bubble-row.right .bubble-name {
+    text-align: left;
+    color: var(--teal);
+  }
+  .bubble {
+    background: var(--mist);
+    border-radius: 0 16px 16px 16px;
+    padding: 12px 18px;
+    max-width: 72%;
+  }
+  .bubble-row.right .bubble {
+    background: var(--teal);
+    border-radius: 16px 0 16px 16px;
+  }
+  .bubble-en {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+  .bubble-row.right .bubble-en {
+    color: var(--white);
+  }
+  .bubble-en .highlight {
+    color: var(--gold);
+    background: none;
+  }
+  .bubble-kr {
+    font-size: 12px;
+    color: var(--slate);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+  .bubble-row.right .bubble-kr {
+    color: rgba(255,255,255,0.65);
+  }
+  .dialog-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--mist);
+    margin: 4px 0;
+  }
+
+  /* ══════════════════════════
+     CARD 5 — 대화 예시 B
+  ══════════════════════════ */
+  .card-dialog2 {
+    background: #F0EDE8;
+    padding: 52px 48px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* ══════════════════════════
+     CARD 6 — 표현 총정리
+  ══════════════════════════ */
+  .card-summary {
+    background: var(--navy);
+    padding: 52px 48px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .summary-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .summary-label::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--gold);
+  }
+  .summary-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 32px;
+    line-height: 1.3;
+  }
+  .summary-title span { color: var(--gold); }
+  .summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .summary-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 20px;
+  }
+  .summary-item.featured {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .summary-en {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold-lt);
+    flex: 1;
+  }
+  .summary-item.featured .summary-en {
+    color: var(--navy);
+    font-size: 20px;
+  }
+  .summary-kr {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+  .summary-item.featured .summary-kr {
+    color: rgba(27,43,75,0.6);
+    font-weight: 500;
+  }
+  .summary-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--navy);
+    background: var(--white);
+    padding: 3px 8px;
+    border-radius: 100px;
+  }
+  .summary-tip {
+    background: rgba(201,150,58,0.12);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .summary-tip strong {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ══════════════════════════
+     CARD 7 — 마무리
+  ══════════════════════════ */
+  .card-end {
+    background: var(--gold);
+    padding: 56px 52px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .end-day {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: rgba(27,43,75,0.08);
+    line-height: 1;
+    position: absolute;
+    bottom: 24px;
+    right: 32px;
+  }
+  .end-icon { font-size: 48px; margin-bottom: 24px; }
+  .end-title {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+  .end-sub {
+    font-size: 15px;
+    color: rgba(27,43,75,0.65);
+    font-weight: 400;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 380px;
+  }
+  .end-phrase {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--white);
+    padding: 14px 36px;
+    border-radius: 100px;
+    letter-spacing: -0.01em;
+  }
+  .end-series {
+    margin-top: 36px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(27,43,75,0.45);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ CARD 1: 표지 ═══ -->
+<div class="card card-cover">
+  <div class="cover-day">002</div>
+  <div class="cover-series">직장인 영어 표현 · DAY 002</div>
+  <div class="cover-headline">당신이 몰랐던 진짜 뜻</div>
+  <div class="cover-main"><span>How are you?</span></div>
+  <div class="cover-main" style="font-size:36px; color:rgba(255,255,255,0.5); margin-bottom:4px;">≠</div>
+  <div class="cover-sub">"어디 아프지 않니?"</div>
+  <div class="cover-line"></div>
+  <div class="cover-tag">
+    네이티브가 실제로 쓰는 인사말은 따로 있다 →
+  </div>
+</div>
+
+<!-- ═══ CARD 2: 흔한 오해 ═══ -->
+<div class="card card-myth">
+  <div class="myth-label">흔한 오해</div>
+  <div class="myth-title">
+    <em>How are you?</em>는<br>
+    사실 인사말이<br>아니었다?
+  </div>
+  <div class="myth-box">
+    <div class="myth-en">How are you?</div>
+    <div class="myth-arrow">대부분의 해석 ↓</div>
+    <div class="myth-wrong">"잘 지내세요?" (일상 인사)</div>
+    <div class="myth-right">✓ 실제 뜻 → "너 괜찮아? 어디 아프지 않니?"</div>
+  </div>
+  <div class="myth-note">
+    독감으로 병원에 온 환자에게 의사가<br>
+    <strong>"How are you, Ms. Kim?"</strong>이라고 말하는 것처럼,<br>
+    이 표현은 <strong>상태를 묻는 말</strong>에 더 가깝습니다.
+  </div>
+</div>
+
+<!-- ═══ CARD 3: 네이티브 표현 ═══ -->
+<div class="card card-native">
+  <div class="native-label">네이티브 표현</div>
+  <div class="native-title">
+    네이티브가 일상에서<br>
+    <strong>가장 많이 쓰는 인사말</strong>은?
+  </div>
+  <div class="native-hero">
+    <div class="native-hero-icon">💬</div>
+    <div>
+      <div class="native-hero-en">How's it going?</div>
+      <div class="native-hero-kr">잘 돼 가요? / 별일 없으세요?</div>
+    </div>
+  </div>
+  <div class="native-variants">
+    <div class="native-variant">
+      <div class="native-variant-en">How are things going?</div>
+      <div class="native-variant-kr">요즘 어때요?</div>
+    </div>
+    <div class="native-variant">
+      <div class="native-variant-en">How is everything?</div>
+      <div class="native-variant-kr">다 잘 되어 가나요?</div>
+    </div>
+    <div class="native-variant">
+      <div class="native-variant-en">How are you doing today?</div>
+      <div class="native-variant-kr">오늘 어떠세요?</div>
+    </div>
+    <div class="native-variant">
+      <div class="native-variant-en">How's everything going?</div>
+      <div class="native-variant-kr">모든 게 잘 돼 가요?</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CARD 4: 대화 예시 A ═══ -->
+<div class="card card-dialog">
+  <div class="dialog-label">실전 대화 ①</div>
+  <div class="dialog-situation">📍 사무실에서 마주친 타 부서 동료에게</div>
+  <div class="dialog-title">처음 만나는 사이에도,<br>친한 동료에게도 OK</div>
+  <div class="dialog-bubble-wrap">
+    <div class="bubble-row right">
+      <div class="bubble-name">Youngjin</div>
+      <div class="bubble">
+        <div class="bubble-en">Hey, Dave. <span class="highlight">How's it going?</span></div>
+        <div class="bubble-kr">안녕, 데이브. 잘 지내?</div>
+      </div>
+    </div>
+    <div class="bubble-row">
+      <div class="bubble-name">Dave</div>
+      <div class="bubble">
+        <div class="bubble-en">Oh, Good, thanks.<br>How about you?</div>
+        <div class="bubble-kr">응, 잘 지내. 너는요?</div>
+      </div>
+    </div>
+    <div class="bubble-row right">
+      <div class="bubble-name">Youngjin</div>
+      <div class="bubble">
+        <div class="bubble-en">Can't complain.</div>
+        <div class="bubble-kr">그럭저럭이요. (나쁘지 않아요)</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:#EDF2F7; border-radius:10px; padding:12px 16px;">
+    <div style="font-size:12px; font-weight:700; color:#2A7A6F; margin-bottom:4px;">💡 자연스러운 대답</div>
+    <div style="font-size:13px; color:#4A5568; line-height:1.6;">"Can't complain." = 불만 없어요 → 그럭저럭 잘 지내고 있다는 뉘앙스</div>
+  </div>
+</div>
+
+<!-- ═══ CARD 5: 대화 예시 B ═══ -->
+<div class="card card-dialog2">
+  <div class="dialog-label" style="color:var(--navy);">
+    <span style="width:24px;height:2px;background:var(--navy);display:block;"></span>
+    실전 대화 ②
+  </div>
+  <div class="dialog-situation" style="background:var(--navy);">📍 아침에 상무실에 보고하러 들어가며</div>
+  <div class="dialog-title" style="font-size:22px; color:var(--navy);">
+    상사에게도 부담 없이<br>쓸 수 있는 표현
+  </div>
+  <div class="dialog-bubble-wrap">
+    <div class="bubble-row right">
+      <div class="bubble-name" style="color:var(--navy);">Youngjin</div>
+      <div class="bubble" style="background:var(--navy); border-radius:16px 0 16px 16px;">
+        <div class="bubble-en" style="color:var(--white);">Good morning, Kyle.<br>May I come in?</div>
+        <div class="bubble-kr" style="color:rgba(255,255,255,0.6);">안녕하세요, 카일 상무님. 잠시 시간 괜찮으세요?</div>
+      </div>
+    </div>
+    <div class="bubble-row">
+      <div class="bubble-name">Kyle</div>
+      <div class="bubble">
+        <div class="bubble-en">Of course. <span style="color:var(--teal); font-weight:800;">How's it going?</span></div>
+        <div class="bubble-kr">네, 들어와요. 요새 어떻게 지내요?</div>
+      </div>
+    </div>
+    <div class="bubble-row right">
+      <div class="bubble-name" style="color:var(--navy);">Youngjin</div>
+      <div class="bubble" style="background:var(--navy); border-radius:16px 0 16px 16px;">
+        <div class="bubble-en" style="color:var(--white);">Very well, thanks.</div>
+        <div class="bubble-kr" style="color:rgba(255,255,255,0.6);">저야 잘 지내죠.</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--white); border-radius:10px; padding:12px 16px; border-left:3px solid var(--navy);">
+    <div style="font-size:12px; font-weight:700; color:var(--navy); margin-bottom:4px;">✔ 포인트</div>
+    <div style="font-size:13px; color:#4A5568; line-height:1.6;">처음 만나는 사람에게도, 매일 보는 동료에게도 모두 자연스럽게 사용 가능!</div>
+  </div>
+</div>
+
+<!-- ═══ CARD 6: 표현 총정리 ═══ -->
+<div class="card card-summary">
+  <div class="summary-label">오늘의 핵심 정리</div>
+  <div class="summary-title">인사할 땐<br><span>How's it going?</span></div>
+  <div class="summary-list">
+    <div class="summary-item featured">
+      <div>
+        <div class="summary-en">How's it going?</div>
+        <div class="summary-kr">잘 돼 가요? / 별일 없으세요?</div>
+      </div>
+      <span class="summary-badge">★ 핵심</span>
+    </div>
+    <div class="summary-item">
+      <div>
+        <div class="summary-en">How are things going?</div>
+        <div class="summary-kr">요즘 어때요?</div>
+      </div>
+    </div>
+    <div class="summary-item">
+      <div>
+        <div class="summary-en">How is everything?</div>
+        <div class="summary-kr">다 잘 되어 가나요?</div>
+      </div>
+    </div>
+    <div class="summary-item">
+      <div>
+        <div class="summary-en">How are you doing today?</div>
+        <div class="summary-kr">오늘 어떠세요?</div>
+      </div>
+    </div>
+  </div>
+  <div class="summary-tip">
+    <strong>좀 더 친한 사이라면?</strong><br>
+    "How's everything going?" — 하는 일이 잘 되어 가느냐는 뉘앙스로, 더 따뜻하게 들려요.
+  </div>
+</div>
+
+<!-- ═══ CARD 7: 마무리 ═══ -->
+<div class="card card-end">
+  <div class="end-day">002</div>
+  <div class="end-icon">🗣️</div>
+  <div class="end-title">오늘 바로<br>써보세요!</div>
+  <div class="end-sub">
+    다음 번에 외국인 동료를 만나면<br>
+    "How are you?" 대신 이렇게 말해보세요
+  </div>
+  <div class="end-phrase">How's it going? 😊</div>
+  <div class="end-series">직장인 영어 표현 카드뉴스 · DAY 002</div>
+</div>
+
+</body>
+</html>
